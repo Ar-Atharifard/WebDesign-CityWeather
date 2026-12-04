@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>هوای شهر من</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800&family=Vazirmatn:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="./style.css">
   <script src="./script.js" defer></script>
 </head>
 <body>
   <main class="page">
     <header class="page-header">
-      <h1><span class="brand-icon" aria-hidden="true">⛅</span>هوای شهر من</h1>
+      <h1><span class="brand-icon" aria-hidden="true"></span>هوای شهر من</h1>
       <button id="unit-toggle" class="unit-toggle" type="button" aria-label="نمایش دما به فارنهایت" aria-pressed="false">
         <span aria-hidden="true">سلسیوس</span>
         <span aria-hidden="true">فارنهایت</span>
@@ -41,18 +42,18 @@
 
     <div id="weather" class="weather" hidden>
       <section id="current-card" class="current-card" aria-labelledby="current-title">
-        <header class="current-header">
-          <div>
+        <div class="current-main">
+          <header class="current-header">
             <p class="eyebrow">هوای فعلی</p>
             <h2 id="current-title" tabindex="-1"><bdi id="city-name"></bdi></h2>
             <p class="country"><bdi id="country-name"></bdi></p>
-          </div>
+          </header>
+          <bdi id="temperature" class="current-temperature" dir="ltr"></bdi>
           <div class="condition">
             <span id="current-icon" class="current-icon" aria-hidden="true"></span>
             <span id="current-description"></span>
           </div>
-        </header>
-        <bdi id="temperature" class="current-temperature" dir="ltr"></bdi>
+        </div>
         <dl class="current-details">
           <div>
             <dt>دمای احساسی</dt>
