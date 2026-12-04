@@ -1,0 +1,439 @@
+/* Shared palette, type and predictable sizing in both directions. */
+:root {
+  color-scheme: dark;
+  --page: #101a28;
+  --panel: #182638;
+  --border: #35485c;
+  --text: #f0f5fb;
+  --muted: #b6c6d6;
+  --accent: #9cebd9;
+  --accent-ink: #102a2a;
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background: radial-gradient(ellipse at 85% 0%, #233d52, transparent 38rem), var(--page);
+  color: var(--text);
+}
+
+h1, h2, h3, p, ol, ul, dl, dd {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+/* Shared control states, including a visible keyboard focus ring. */
+input, button {
+  min-inline-size: 0;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Page frame and compact temperature-unit switch. */
+.page {
+  width: min(calc(100% - 2rem), 68rem);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3.5vw, 2.75rem) 1.5rem;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-block-end: 1.15rem;
+}
+
+.page-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--panel);
+  font-size: 1.25rem;
+}
+
+.unit-toggle {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.unit-toggle span {
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.5rem;
+}
+
+.unit-toggle[aria-pressed="false"] span:first-child,
+.unit-toggle[aria-pressed="true"] span:last-child {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: bold;
+}
+
+/* Search controls, recent cities and in-page feedback. */
+.search-panel {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+
+.search-panel label {
+  display: block;
+  margin-block-end: 0.45rem;
+  font-weight: bold;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.65rem;
+}
+
+.search-row input {
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: #101c2a;
+  color: var(--text);
+}
+
+.search-row input:placeholder-shown {
+  direction: rtl;
+}
+
+.search-row input::placeholder {
+  color: var(--muted);
+}
+
+.search-row button {
+  padding: 0.55rem clamp(0.7rem, 3vw, 1.75rem);
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: bold;
+}
+
+.search-row button:hover:not(:disabled) {
+  background: #c1faed;
+}
+
+.recent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.85rem;
+  margin-block-start: 0.85rem;
+}
+
+.recent h2, .choices h2 {
+  font-size: 0.875rem;
+}
+
+.recent ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-inline-size: 0;
+}
+
+.recent button, .choices button {
+  max-inline-size: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: #22344a;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.recent button {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.875rem;
+}
+
+.recent li {
+  max-inline-size: 100%;
+}
+
+.recent button:hover:not(:disabled), .choices button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.message:not(:empty) {
+  margin-block-start: 0.8rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.message[data-kind="error"]:not(:empty) {
+  color: #ffceaa;
+}
+
+.search-row input[aria-invalid="true"] {
+  border-color: #ffceaa;
+}
+
+.choices {
+  margin-block-start: 0.85rem;
+}
+
+.choices ul {
+  display: grid;
+  gap: 0.4rem;
+  margin-block-start: 0.45rem;
+}
+
+.choices button {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
+
+.choice-details {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Current weather uses a light daytime palette and a class for night. */
+.weather {
+  margin-block-start: 1rem;
+}
+
+.current-card {
+  --card-text: #132d46;
+  --card-muted: #2e4d66;
+  --card-divider: #284b6a45;
+  --card-focus: #16466e;
+  padding: clamp(1rem, 2.8vw, 1.75rem);
+  border: 1px solid var(--card-divider);
+  border-radius: 1rem;
+  background: linear-gradient(122deg, #d6f1ed, #a9d8f6);
+  color: var(--card-text);
+}
+
+.current-card.is-night {
+  --card-text: #f1f7ff;
+  --card-muted: #c7d9ee;
+  --card-divider: #d3e8ff40;
+  --card-focus: #b0ecff;
+  background: linear-gradient(122deg, #294263, #172440);
+}
+
+.current-card :focus-visible {
+  outline-color: var(--card-focus);
+}
+
+.current-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.5rem 1rem;
+}
+
+.eyebrow, .country, .current-details dt, .cache-note {
+  color: var(--card-muted);
+  font-size: 0.875rem;
+}
+
+.current-header h2 {
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.condition {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.current-icon {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1.1;
+}
+
+.current-temperature {
+  display: block;
+  inline-size: max-content;
+  margin-block: 0.25rem 0.7rem;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: bold;
+  line-height: 1.15;
+}
+
+.current-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid var(--card-divider);
+}
+
+.current-details div {
+  padding-inline-end: 0.4rem;
+}
+
+.current-details div + div {
+  padding-inline-start: 0.55rem;
+  border-inline-start: 1px solid var(--card-divider);
+}
+
+.current-details dd {
+  font-weight: bold;
+}
+
+.cache-note {
+  width: fit-content;
+  margin-block-start: 0.85rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--card-divider);
+  border-radius: 0.5rem;
+}
+
+/* Seven equal forecast columns at widths of 600px and above. */
+.forecast {
+  margin-block-start: 1rem;
+}
+
+.forecast h2 {
+  margin-block-end: 0.6rem;
+  font-size: 1.2rem;
+}
+
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(0.3rem, 1vw, 0.65rem);
+}
+
+.forecast-day {
+  padding: 0.65rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--panel);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.forecast-day h3, .forecast-details dt, .forecast-details dd {
+  font-size: 0.875rem;
+}
+
+.forecast-icon {
+  display: block;
+  margin-block: 0.3rem;
+  font-size: 1.65rem;
+}
+
+.forecast-details {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.forecast-details dt {
+  color: var(--muted);
+}
+
+.forecast-details dd {
+  font-weight: bold;
+}
+
+/* Service attribution stays secondary to the weather. */
+.source {
+  margin-block-start: 1.1rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.source a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+/* Below 600px, tighten header spacing and give each forecast its own row. */
+@media (width < 600px) {
+  .page-header {
+    column-gap: 0.6rem;
+  }
+
+  .page-header h1 {
+    gap: 0.45rem;
+  }
+
+  .unit-toggle span {
+    padding-inline: 0.45rem;
+  }
+
+  .forecast-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .forecast-day {
+    display: grid;
+    grid-template-columns: minmax(3.35rem, 1fr) auto minmax(0, 2.6fr);
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .forecast-icon {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .forecast-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.15rem;
+    border-inline-start: 1px solid var(--border);
+  }
+}

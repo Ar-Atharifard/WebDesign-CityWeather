@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هوای شهر من</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1><span class="brand-icon" aria-hidden="true">⛅</span>هوای شهر من</h1>
+      <button id="unit-toggle" class="unit-toggle" type="button" aria-label="نمایش دما به فارنهایت" aria-pressed="false">
+        <span aria-hidden="true">سلسیوس</span>
+        <span aria-hidden="true">فارنهایت</span>
+      </button>
+    </header>
+
+    <section class="search-panel" aria-label="جستجوی شهر">
+      <form id="search-form" role="search">
+        <label for="city-input">نام شهر</label>
+        <div class="search-row">
+          <input id="city-input" name="city" type="text" dir="auto" placeholder="مثلاً تبریز یا Tabriz" autocomplete="off" aria-describedby="message">
+          <button id="search-button" type="submit">جستجو</button>
+        </div>
+      </form>
+
+      <section id="recent" class="recent" aria-labelledby="recent-title" hidden>
+        <h2 id="recent-title">شهرهای اخیر</h2>
+        <ul id="recent-list"></ul>
+      </section>
+
+      <p id="message" class="message" role="status">نام شهر را به فارسی یا انگلیسی وارد کنید.</p>
+
+      <section id="choices" class="choices" aria-labelledby="choices-title" hidden>
+        <h2 id="choices-title">شهر مورد نظر را انتخاب کنید</h2>
+        <ul id="choice-list"></ul>
+      </section>
+    </section>
+
+    <div id="weather" class="weather" hidden>
+      <section id="current-card" class="current-card" aria-labelledby="current-title">
+        <header class="current-header">
+          <div>
+            <p class="eyebrow">هوای فعلی</p>
+            <h2 id="current-title" tabindex="-1"><bdi id="city-name"></bdi></h2>
+            <p class="country"><bdi id="country-name"></bdi></p>
+          </div>
+          <div class="condition">
+            <span id="current-icon" class="current-icon" aria-hidden="true"></span>
+            <span id="current-description"></span>
+          </div>
+        </header>
+        <bdi id="temperature" class="current-temperature" dir="ltr"></bdi>
+        <dl class="current-details">
+          <div>
+            <dt>دمای احساسی</dt>
+            <dd><bdi id="feels-like" dir="ltr"></bdi></dd>
+          </div>
+          <div>
+            <dt>رطوبت</dt>
+            <dd id="humidity"></dd>
+          </div>
+          <div>
+            <dt>سرعت باد</dt>
+            <dd id="wind"></dd>
+          </div>
+        </dl>
+        <p id="cache-note" class="cache-note" hidden></p>
+      </section>
+
+      <section class="forecast" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">پیش‌بینی هفت‌روزه</h2>
+        <ol id="forecast-list" class="forecast-list"></ol>
+      </section>
+    </div>
+
+    <footer class="source">داده‌های هواشناسی از <a href="https://open-meteo.com/"><bdi>Open-Meteo</bdi></a></footer>
+  </main>
+
+  <template id="forecast-template">
+    <li class="forecast-day">
+      <h3></h3>
+      <span class="forecast-icon" role="img"></span>
+      <dl class="forecast-details">
+        <div>
+          <dt>بیشینه</dt>
+          <dd><bdi class="high" dir="ltr"></bdi></dd>
+        </div>
+        <div>
+          <dt>کمینه</dt>
+          <dd><bdi class="low" dir="ltr"></bdi></dd>
+        </div>
+        <div>
+          <dt>بارش</dt>
+          <dd class="rain"></dd>
+        </div>
+      </dl>
+    </li>
+  </template>
+</body>
+</html>
