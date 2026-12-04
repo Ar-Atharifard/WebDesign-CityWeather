@@ -1,4 +1,4 @@
-/* Off-white paper, dark green ink and a brick-red accent unify the page. */
+/* Set the shared color and type choices for the page outside the current-weather card. */
 :root {
   color-scheme: light;
   --canvas: #edf1e9;
@@ -13,14 +13,17 @@
   line-height: 1.65;
 }
 
+/* Include borders and padding in element widths so they fit their tracks. */
 * {
   box-sizing: border-box;
 }
 
+/* Keep empty sections hidden even when their normal layout uses grid or flex. */
 [hidden] {
   display: none !important;
 }
 
+/* Carry the page background through the viewport before weather is loaded. */
 body {
   margin: 0;
   min-block-size: 100vh;
@@ -28,42 +31,48 @@ body {
   color: var(--ink);
 }
 
+/* Let each section control spacing instead of relying on browser defaults. */
 h1, h2, h3, p, ol, ul, dl, dd {
   margin: 0;
 }
 
+/* Remove markers from the button and forecast lists while retaining their HTML structure. */
 ul, ol {
   padding: 0;
   list-style: none;
 }
 
-/* Controls share type, a keyboard focus ring and clear disabled states. */
+/* Apply the surrounding typography to form controls and let them shrink in narrow grid cells. */
 input, button {
   min-inline-size: 0;
   font: inherit;
 }
 
+/* Give actionable buttons a pointer cursor. */
 button {
   cursor: pointer;
 }
 
+/* Show which controls are temporarily unavailable during city requests. */
 button:disabled {
   cursor: wait;
   opacity: 0.6;
 }
 
+/* Make keyboard focus visible without adding a permanent control border. */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* The masthead uses a printed-style rule and a small sunrise mark. */
+/* Cap the reading width on desktop and keep a gutter on narrow screens. */
 .page {
   width: min(calc(100% - 2rem), 68rem);
   margin-inline: auto;
   padding-block: clamp(1.3rem, 4vw, 3.25rem) 1.75rem;
 }
 
+/* Align the title and unit control along the bottom rule, with room to wrap. */
 .page-header {
   display: flex;
   flex-wrap: wrap;
@@ -74,6 +83,7 @@ button:disabled {
   border-block-end: 3px solid var(--ink);
 }
 
+/* Keep the sunrise mark beside the title as display type scales with the viewport. */
 .page-header h1 {
   display: flex;
   align-items: center;
@@ -81,6 +91,7 @@ button:disabled {
   font: 800 clamp(1.6rem, 5vw, 3.15rem)/1.45 var(--display-font);
 }
 
+/* Reserve a square tile for the sunrise mark so it stays proportional. */
 .brand-icon {
   display: grid;
   place-items: center;
@@ -91,6 +102,7 @@ button:disabled {
   color: #fff4d8;
 }
 
+/* Draw the sun with a radial fill and use the bottom border as the horizon. */
 .brand-icon::before {
   content: "";
   inline-size: 63%;
@@ -99,6 +111,7 @@ button:disabled {
   background: radial-gradient(circle at 50% 100%, currentColor 32%, transparent 35%);
 }
 
+/* Frame the two labels as one compact control that can sit beside the title. */
 .unit-toggle {
   display: flex;
   border: 1px solid var(--ink);
@@ -109,14 +122,17 @@ button:disabled {
   white-space: nowrap;
 }
 
+/* Give both unit labels enough padding to read comfortably. */
 .unit-toggle span {
   padding: 0.45rem 0.65rem;
 }
 
+/* Use one divider between the two unit labels. */
 .unit-toggle span + span {
   border-inline-start: 1px solid var(--ink);
 }
 
+/* Style the active label from the same pressed state announced by assistive technology. */
 .unit-toggle[aria-pressed="false"] span:first-child,
 .unit-toggle[aria-pressed="true"] span:last-child {
   background: var(--ink);
@@ -124,12 +140,13 @@ button:disabled {
   font-weight: 700;
 }
 
-/* Search sits between two rules, with space for inline feedback and city lists. */
+/* Separate the search area from the forecast without nesting it in another card. */
 .search-panel {
   padding-block: 0.95rem 1.05rem;
   border-block-end: 1px solid var(--line);
 }
 
+/* Place the label beside the field on desktop and let the field column shrink. */
 .search-panel form {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -137,15 +154,18 @@ button:disabled {
   gap: 0.45rem 1rem;
 }
 
+/* Keep the field label prominent even after the placeholder disappears. */
 .search-panel label {
   font-weight: 700;
 }
 
+/* Reserve intrinsic width for the submit button and give the rest to the input. */
 .search-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
 }
 
+/* Remove the left border at the button seam regardless of the entered text direction. */
 .search-row input {
   width: 100%;
   padding: 0.65rem 0.8rem;
@@ -156,14 +176,17 @@ button:disabled {
   color: var(--ink);
 }
 
+/* Keep the Persian placeholder right-to-left while dir=auto handles typed city names. */
 .search-row input:placeholder-shown {
   direction: rtl;
 }
 
+/* Distinguish the example from an entered city while keeping it legible. */
 .search-row input::placeholder {
   color: var(--muted);
 }
 
+/* Use the accent color for the form's primary action. */
 .search-row button {
   padding: 0.55rem clamp(0.9rem, 4vw, 2.1rem);
   border: 1px solid var(--accent);
@@ -172,15 +195,18 @@ button:disabled {
   font-weight: 700;
 }
 
+/* Darken the submit button on hover only while it can be used. */
 .search-row button:hover:not(:disabled) {
   background: var(--accent-dark);
 }
 
+/* Mark invalid input without changing its size or moving the adjacent button. */
 .search-row input[aria-invalid="true"] {
   border-color: var(--accent);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
+/* Allow recent city buttons to wrap beneath the search field. */
 .recent {
   display: flex;
   flex-wrap: wrap;
@@ -189,11 +215,13 @@ button:disabled {
   margin-block-start: 0.8rem;
 }
 
+/* Use a compact heading for each supporting city list. */
 .recent h2, .choices h2 {
   font-size: 0.875rem;
   font-weight: 800;
 }
 
+/* Arrange recent buttons inline and allow the list to shrink beside its heading. */
 .recent ul {
   display: flex;
   flex-wrap: wrap;
@@ -201,10 +229,12 @@ button:disabled {
   min-inline-size: 0;
 }
 
+/* Keep long recent city names inside the available row width. */
 .recent li {
   max-inline-size: 100%;
 }
 
+/* Share the same surface and text wrapping across both types of city buttons. */
 .recent button, .choices button {
   max-inline-size: 100%;
   border: 1px solid var(--line);
@@ -213,38 +243,45 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+/* Keep common city shortcuts compact enough to fit several across. */
 .recent button {
   padding: 0.18rem 0.65rem;
   font-size: 0.875rem;
 }
 
+/* Highlight only city buttons that are ready for selection. */
 .recent button:hover:not(:disabled), .choices button:hover:not(:disabled) {
   border-color: var(--ink);
   background: #e1ecd8;
 }
 
+/* Reserve space for feedback only when the live region contains text. */
 .message:not(:empty) {
   margin-block-start: 0.75rem;
   color: var(--muted);
   font-size: 0.925rem;
 }
 
+/* Distinguish errors with a rule as well as color. */
 .message[data-kind="error"]:not(:empty) {
   padding-inline-start: 0.7rem;
   border-inline-start: 3px solid var(--accent);
   color: var(--accent-dark);
 }
 
+/* Keep search results visually separate from the feedback above them. */
 .choices {
   margin-block-start: 0.85rem;
 }
 
+/* Give each matching city a full row with a small gap between results. */
 .choices ul {
   display: grid;
   gap: 0.4rem;
   margin-block-start: 0.45rem;
 }
 
+/* Give the province and country more room than the city name for disambiguation. */
 .choices button {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
@@ -256,17 +293,19 @@ button:disabled {
   font-weight: 700;
 }
 
+/* Keep region names readable while placing visual emphasis on the city. */
 .choice-details {
   color: var(--muted);
   font-size: 0.875rem;
   font-weight: 400;
 }
 
-/* Day and night each supply ink, surface and contour colors for the current card. */
+/* Leave space above the weather area only after a forecast becomes visible. */
 .weather {
   margin-block-start: clamp(1rem, 2.2vw, 1.55rem);
 }
 
+/* Define the day palette here so the card's descendants can share the same colors. */
 .current-card {
   --card-ink: #1d3524;
   --card-secondary: #3a523b;
@@ -281,6 +320,7 @@ button:disabled {
   color: var(--card-ink);
 }
 
+/* Replace the palette when JavaScript applies the night class. The layout stays the same. */
 .current-card.is-night {
   --card-ink: #faf2dd;
   --card-secondary: #e4d8e9;
@@ -292,11 +332,12 @@ button:disabled {
   --card-accent: #ffba97;
 }
 
+/* Use the weather palette's accent so the city heading focus ring works in either theme. */
 .current-card :focus-visible {
   outline-color: var(--card-accent);
 }
 
-/* Readings occupy the right column; the condition is framed by drawn contour lines. */
+/* Stack the city and temperature on the RTL start side. The condition occupies both rows. */
 .current-main {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -305,11 +346,13 @@ button:disabled {
     "temperature condition";
 }
 
+/* Inset the location details and leave the space below them for the temperature. */
 .current-header {
   grid-area: location;
   padding: clamp(0.85rem, 3vw, 1.8rem) clamp(0.85rem, 4vw, 2.4rem) 0;
 }
 
+/* Distinguish the current-conditions label from the city name. */
 .eyebrow {
   display: flex;
   align-items: center;
@@ -319,23 +362,27 @@ button:disabled {
   font-weight: 800;
 }
 
+/* Draw the short rule beside the current-conditions label. */
 .eyebrow::before {
   content: "";
   inline-size: 0.9rem;
   border-block-start: 2px solid;
 }
 
+/* Use the display type for the city name and wrap long API names within the card. */
 .current-header h2 {
   margin-block: 0.12em 0;
   font: 800 clamp(1.45rem, 4vw, 2.7rem)/1.45 var(--display-font);
   overflow-wrap: anywhere;
 }
 
+/* Use the theme's supporting text color for secondary information. */
 .country, .current-details dt, .cache-note {
   color: var(--card-secondary);
   font-size: 0.875rem;
 }
 
+/* Anchor the temperature below the location and wrap unusually long readings within the column. */
 .current-temperature {
   grid-area: temperature;
   display: block;
@@ -349,6 +396,7 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+/* Center the weather symbol and description over a pattern drawn with CSS. */
 .condition {
   grid-area: condition;
   display: grid;
@@ -365,6 +413,7 @@ button:disabled {
   font-weight: 800;
 }
 
+/* Give the weather symbol a solid surface so the contour pattern stays outside it. */
 .current-icon {
   display: grid;
   place-items: center;
@@ -379,6 +428,7 @@ button:disabled {
   line-height: 1.15;
 }
 
+/* Keep the localized condition legible over the pattern and allow long labels to wrap. */
 #current-description {
   max-inline-size: 100%;
   padding: 0.1rem 0.6rem;
@@ -386,7 +436,7 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-/* Supporting readings form one ruled band across the full card. */
+/* Use three equal cells for the supporting readings across the width of the card. */
 .current-details {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -394,39 +444,46 @@ button:disabled {
   background: var(--card-detail);
 }
 
+/* Inset readings consistently across the full-width band. */
 .current-details div {
   padding: 0.55rem clamp(0.45rem, 4vw, 2.4rem);
 }
 
+/* Draw only the interior dividers between reading cells. */
 .current-details div + div {
   border-inline-start: 1px solid var(--card-line);
 }
 
+/* Emphasize the reading values over their labels. */
 .current-details dd {
   font-weight: 800;
 }
 
+/* Separate cache status from the readings with a lighter dashed rule. */
 .cache-note {
   padding: 0.35rem clamp(0.75rem, 4vw, 2.4rem);
   border-block-start: 1px dashed var(--card-line);
 }
 
-/* Each forecast is a separate card in a seven-column strip with aligned readings. */
+/* Separate the forecast section from the current conditions above it. */
 .forecast {
   margin-block-start: 1.45rem;
 }
 
+/* Use the display type to mark the start of the weekly forecast. */
 .forecast h2 {
   margin-block-end: 0.62rem;
   font: 800 clamp(1.04rem, 2.5vw, 1.35rem)/1.65 var(--display-font);
 }
 
+/* Keep all seven forecast cards in one row at viewport widths of 600px and above. */
 .forecast-list {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: clamp(0.25rem, 0.85vw, 0.6rem);
 }
 
+/* Give each date its own ruled card and let long content wrap at the desktop breakpoint. */
 .forecast-day {
   padding: 0.55rem clamp(0.18rem, 1vw, 0.7rem);
   border: 1px solid var(--line);
@@ -436,19 +493,23 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+/* Make today easy to pick out using a different surface and rule color. */
 .forecast-day:first-child {
   border-block-start-color: var(--accent);
   background: #f5e8dc;
 }
 
+/* Use consistent readable type for dates, labels and readings. */
 .forecast-day h3, .forecast-details dt, .forecast-details dd {
   font-size: 0.875rem;
 }
 
+/* Use weight to distinguish the weekday from its readings. */
 .forecast-day h3 {
   font-weight: 800;
 }
 
+/* Align weather symbols in equally sized circles even when their emoji shapes differ. */
 .forecast-icon {
   display: grid;
   place-items: center;
@@ -461,6 +522,7 @@ button:disabled {
   font-size: 1.45rem;
 }
 
+/* Separate the high, low and rain readings from the symbol above them. */
 .forecast-details {
   display: grid;
   gap: 0.2rem;
@@ -468,15 +530,17 @@ button:disabled {
   border-block-start: 1px solid var(--line);
 }
 
+/* De-emphasize labels so values are easier to scan. */
 .forecast-details dt {
   color: var(--muted);
 }
 
+/* Keep readings prominent in each forecast card. */
 .forecast-details dd {
   font-weight: 800;
 }
 
-/* A quiet attribution line ends the page with the same rule as the search. */
+/* Separate the data-source credit from the main content with a light rule. */
 .source {
   margin-block-start: 1.4rem;
   padding-block-start: 0.6rem;
@@ -485,13 +549,15 @@ button:disabled {
   font-size: 0.875rem;
 }
 
+/* Give the source link a clear underline and the page's accent color. */
 .source a {
   color: var(--accent-dark);
   text-underline-offset: 0.15em;
 }
 
-/* Wider cards can pair labels and readings without breaking temperature units. */
+/* Pair labels and values when desktop cards have room for both on one line. */
 @media (width >= 860px) {
+  /* Place each label beside its reading and allow a wrap if either is unusually wide. */
   .forecast-details div {
     display: flex;
     flex-wrap: wrap;
@@ -500,25 +566,30 @@ button:disabled {
   }
 }
 
-/* Below 600px, each forecast gets a full-width row and the search label sits above its field. */
+/* Below 600px, use one forecast card per row and move the search label above its field. */
 @media (width < 600px) {
+  /* Move the unit switch to the left edge if the masthead wraps. */
   .unit-toggle {
     margin-inline-start: auto;
   }
 
+  /* Stack form labels and result details when side-by-side columns would be crowded. */
   .search-panel form, .choices button {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Keep space for the condition illustration while giving readings the larger column. */
   .current-main {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   }
 
+  /* Stack the seven days in reading order without horizontal scrolling. */
   .forecast-list {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.45rem;
   }
 
+  /* Lay out the weekday, symbol and readings across a single full-width row. */
   .forecast-day {
     display: grid;
     grid-template-columns: minmax(3.2rem, 1fr) auto minmax(0, 2.7fr);
@@ -529,16 +600,19 @@ button:disabled {
     border-inline-start: 3px solid var(--ink);
   }
 
+  /* Move today's accent to the right edge to match the horizontal card layout. */
   .forecast-day:first-child {
     border-block-start-color: var(--line);
     border-inline-start-color: var(--accent);
   }
 
+  /* Fit the symbol between the weekday and readings without extra margins. */
   .forecast-icon {
     margin: 0;
     font-size: 1.25rem;
   }
 
+  /* Show the three readings side by side and keep the divider next to the symbol. */
   .forecast-details {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.15rem;

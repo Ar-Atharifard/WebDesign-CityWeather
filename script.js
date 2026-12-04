@@ -6,6 +6,7 @@ const currentFields = "temperature_2m,apparent_temperature,relative_humidity_2m,
 const dailyFields = "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max";
 const minute = 60_000;
 
+// Each group pairs WMO codes with a Persian label, a default icon and an optional night icon.
 const weatherGroups = [
   [[0], "صاف", "☀️", "🌙"],
   [[1, 2], "کمی ابری", "🌤️", "🌙☁️"],
@@ -21,6 +22,7 @@ const weatherGroups = [
 
 const numberFormat = new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 1 });
 const percentFormat = new Intl.NumberFormat("fa-IR", { style: "percent" });
+// Interpret bare forecast dates in UTC so the browser's time zone cannot shift the weekday.
 const weekdayFormat = new Intl.DateTimeFormat("fa-IR", { weekday: "long", timeZone: "UTC" });
 const regionFormat = new Intl.DisplayNames("fa-IR", { type: "region", fallback: "none" });
 const form = document.querySelector("#search-form");
@@ -43,6 +45,7 @@ let busy = false;
 let fahrenheit = readStorage("weather:fahrenheit") === true;
 let recentCities = readStorage("weather:recent") ?? [];
 let searchResults = [];
+// Preserve the raw Open-Meteo response so changing the unit only changes the display.
 let displayedWeather = null;
 
 // Read optional browser storage without making it a requirement for using the page.
@@ -68,8 +71,9 @@ function forecastKey(city) {
   return `weather:forecast:${city.latitude},${city.longitude}`;
 }
 
-// Detect both rejected requests and unsuccessful HTTP responses.
+// Encode either language in the query and handle non-success HTTP responses as failures.
 async function fetchJSON(endpoint, params) {
+  // Bypass the HTTP cache so the forecast's localStorage expiry controls refreshes.
   const response = await fetch(`${endpoint}?${new URLSearchParams(params)}`, { cache: "no-store" });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
@@ -77,7 +81,7 @@ async function fetchJSON(endpoint, params) {
   return response.json();
 }
 
-// Serialize city requests while leaving the temperature control available.
+// Lock city controls during a request while keeping the temperature switch available.
 function setBusy(value) {
   busy = value;
   searchButton.disabled = value;
@@ -92,7 +96,7 @@ function showMessage(text, kind = "info") {
   message.textContent = text;
 }
 
-// Clear the previous selection when a new city request starts.
+// Clear the previous view so it cannot be mistaken for the outcome of a new search.
 function resetResults() {
   choices.hidden = true;
   choiceList.replaceChildren();
@@ -108,7 +112,7 @@ function clearInputError() {
   }
 }
 
-// Submit a trimmed Persian or English query via the form.
+// Validate the form without a page reload, then select or display the matching cities.
 async function handleSearch(event) {
   event.preventDefault();
   if (busy) return;
@@ -126,6 +130,7 @@ async function handleSearch(event) {
   setBusy(true);
   showMessage("در حال جستجوی شهر…");
   try {
+    // The geocoder omits results entirely when nothing matches.
     const { results = [] } = await fetchJSON(searchEndpoint, { name, count: 5, language: "fa" });
     searchResults = results;
 
@@ -144,6 +149,7 @@ async function handleSearch(event) {
     setBusy(false);
   }
 
+  // Restore keyboard focus only if the previous control lost it during the request.
   if (document.activeElement === document.body) {
     if (!choices.hidden) choiceList.querySelector("button").focus();
     else if (!weather.hidden) currentTitle.focus();
@@ -157,7 +163,7 @@ function countryName(city) {
   return city.country || region || "کشور نامشخص";
 }
 
-// Build city buttons as text so API names stay safe and directionally isolated.
+// Use text nodes and bdi so API names render as text and retain their own direction.
 function renderCityButtons(list, cities, showDetails) {
   list.replaceChildren();
   for (const [index, city] of cities.entries()) {
@@ -191,6 +197,7 @@ async function handleCitySelection(event) {
   const button = event.target.closest("button");
   if (busy || !button) return;
 
+  // The button index refers to the same list that rendered it.
   const cities = event.currentTarget === choiceList ? searchResults : recentCities;
   const city = cities[Number(button.dataset.index)];
   input.removeAttribute("aria-invalid");
@@ -208,7 +215,7 @@ async function handleCitySelection(event) {
   }
 }
 
-// Reuse fresh data and keep an expired entry available if its refresh fails.
+// Reuse forecasts below 30 minutes old and keep an expired entry until its refresh succeeds.
 async function loadWeather(city) {
   const key = forecastKey(city);
   const cached = readStorage(key);
@@ -232,6 +239,7 @@ async function loadWeather(city) {
         timezone: "auto",
         forecast_days: 7,
       });
+      // Start the storage lifetime when the response arrives, rather than when the request starts.
       writeStorage(key, { receivedAt: Date.now(), data });
       showMessage("");
     } catch {
@@ -250,7 +258,7 @@ async function loadWeather(city) {
   rememberCity(city);
 }
 
-// Keep the five most recently displayed cities, most recent first.
+// Move a displayed city to the front, deduplicate by coordinates and retain at most five.
 function rememberCity(city) {
   const key = forecastKey(city);
   const updated = [city];
@@ -272,19 +280,19 @@ function describeWeather(code, isNight = false) {
   return { description: "نامشخص", icon: "❔" };
 }
 
-// Convert only at display time, from the original Celsius value.
+// Convert from raw Celsius before rounding so repeated unit switches cannot accumulate error.
 function formatTemperature(celsius) {
   if (!Number.isFinite(celsius)) return "—";
   const value = fahrenheit ? celsius * 9 / 5 + 32 : celsius;
   return `${numberFormat.format(value)} °${fahrenheit ? "F" : "C"}`;
 }
 
-// Open-Meteo returns humidity and precipitation on a 0–100 scale.
+// Divide the API's 0–100 percentage by 100 for Intl.NumberFormat, which expects a fraction.
 function formatPercent(value) {
   return Number.isFinite(value) ? percentFormat.format(value / 100) : "—";
 }
 
-// Render the current conditions and the forecast from the same raw response.
+// Render current conditions and the forecast from the same raw response. CSS owns theme colors.
 function renderWeather() {
   const { city, data: { current, daily } } = displayedWeather;
   const isNight = current.is_day === 0;
@@ -305,7 +313,7 @@ function renderWeather() {
   renderForecast(daily);
 }
 
-// Keep each day's parallel fields aligned and format local calendar dates in UTC.
+// Read the date, icon, temperatures and rain chance from the same index in the daily arrays.
 function renderForecast(daily) {
   const cards = document.createDocumentFragment();
 
@@ -340,6 +348,7 @@ input.addEventListener("input", clearInputError);
 choiceList.addEventListener("click", handleCitySelection);
 recentList.addEventListener("click", handleCitySelection);
 unitButton.addEventListener("click", toggleUnit);
+// Restore the unit and recent buttons without fetching weather on page load.
 unitButton.setAttribute("aria-pressed", fahrenheit);
 renderCityButtons(recentList, recentCities, false);
 recent.hidden = recentCities.length === 0;
